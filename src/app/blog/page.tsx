@@ -1,11 +1,9 @@
 import React from "react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { BlogFilterClient } from "@/components/blog/BlogFilterClient";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Blog & Insights | Assistive Tech, MVP Execution & EdTech – Helping Hands",
@@ -14,8 +12,9 @@ export const metadata = createPageMetadata({
   path: "/blog",
 });
 
-export default async function BlogPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function BlogPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>

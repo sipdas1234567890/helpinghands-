@@ -2,12 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Compass, Layers, Target, UserCheck, Users } from "lucide-react";
 import { BUSINESS_VERTICALS, SUPPORTING_CAPABILITIES } from "@/data/seed";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "About Helping Hands | Mission, Story & Team – A Voice for Voiceless",
@@ -16,8 +14,8 @@ export const metadata = createPageMetadata({
   path: "/about",
 });
 
-export default async function AboutPage() {
-  const config = await getSiteConfig();
+export default function AboutPage() {
+  const config = getSiteConfig();
   const confirmedTeam = config.team.filter((m) => m.isConfirmed);
 
   return (
@@ -186,8 +184,8 @@ export default async function AboutPage() {
               <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">{config.founder.bio}</p>
               {!config.founder.isConfirmed && (
                 <p className="mt-4 rounded-lg border border-[#F59E0B]/25 bg-[#F59E0B]/10 px-3 py-2 font-mono text-[11px] text-[#F59E0B]">
-                  Founder name, portrait &amp; verified biography can be published directly via the
-                  Admin CMS once signed off.
+                  Founder name, portrait &amp; verified biography will be published here upon final
+                  Founder handover sign-off.
                 </p>
               )}
             </div>

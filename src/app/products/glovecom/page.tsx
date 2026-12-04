@@ -8,13 +8,11 @@ import {
   ShieldAlert,
   Stethoscope,
 } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { buildBreadcrumbJsonLd, buildProductJsonLd, createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { GloveComArchitectureVisual } from "@/components/visuals/GloveComArchitectureVisual";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "GloveCom – Customisable Sign Language Translator Glove | Helping Hands Products",
@@ -23,8 +21,9 @@ export const metadata = createPageMetadata({
   path: "/products/glovecom",
 });
 
-export default async function GloveComProductPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function GloveComProductPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
   const glovecom = store.products.find((p) => p.slug === "glovecom") ?? store.products[0];
 
   const productJsonLd = buildProductJsonLd(glovecom);

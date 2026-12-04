@@ -11,12 +11,10 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { PARTNERSHIP_TRACKS } from "@/data/seed";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title:
@@ -43,8 +41,8 @@ function TrackIcon({ id }: { id: string }) {
   }
 }
 
-export default async function CollaborationsPage() {
-  const config = await getSiteConfig();
+export default function CollaborationsPage() {
+  const config = getSiteConfig();
 
   return (
     <div>

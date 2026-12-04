@@ -2,7 +2,15 @@
 
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, AlertCircle, Send, MessageCircle, Copy, Check } from "lucide-react";
+import {
+  CheckCircle2,
+  AlertCircle,
+  Send,
+  MessageCircle,
+  Copy,
+  Check,
+  Mail,
+} from "lucide-react";
 import {
   ENQUIRY_TYPE_OPTIONS,
   enquirySubmissionSchema,
@@ -14,12 +22,14 @@ import type { EnquiryType } from "@/types/cms";
 
 interface UnifiedEnquiryFormProps {
   whatsappNumber?: string;
+  officialEmail?: string;
   sourcePage?: string;
   defaultType?: EnquiryType;
 }
 
 export function UnifiedEnquiryForm({
   whatsappNumber,
+  officialEmail,
   sourcePage = "/contact",
   defaultType,
 }: UnifiedEnquiryFormProps) {
@@ -34,27 +44,36 @@ export function UnifiedEnquiryForm({
     forQuery: string | null;
     value: EnquiryType;
   } | null>(null);
+
   const enquiryType: EnquiryType =
     selectedOverride && selectedOverride.forQuery === queryType
       ? selectedOverride.value
       : queryType
         ? normalizeEnquiryTypeParam(queryType)
         : (defaultType ?? "general");
+
   const [message, setMessage] = useState("");
   const [websiteHoneypot, setWebsiteHoneypot] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [successData, setSuccessData] = useState<{
-    enquiryId: string;
-    message: string;
+  const [submittedState, setSubmittedState] = useState<{
+    mode: "endpoint" | "static_summary";
+    formattedSummary: string;
     whatsappUrl: string | null;
+    mailtoUrl: string | null;
   } | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [copiedContext, setCopiedContext] = useState(false);
 
-  const directWhatsappUrl = buildWhatsappUrl(whatsappNumber, enquiryType, organisation || undefined);
+  const directWhatsappUrl = buildWhatsappUrl(
+    whatsappNumber,
+    enquiryType,
+    organisation || undefined
+  );
   const contextPreview = getWhatsappContextPreview(enquiryType);
+  const selectedOption = ENQUIRY_TYPE_OPTIONS.find((item) => item.value === enquiryType);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -82,56 +101,98 @@ export function UnifiedEnquiryForm({
         }
       }
       setFieldErrors(nextErrors);
-      setFormError("Please review the highlighted fields before submitting.");
+      setFormError("Please review the highlighted fields before continuing.");
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const response = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+    // Honeypot check: avoid exposing spam trap
+    if (websiteHoneypot.trim().length > 0) {
+      setSubmittedState({
+        mode: "static_summary",
+        formattedSummary: "Enquiry received.",
+        whatsappUrl: null,
+        mailtoUrl: null,
       });
-
-      const result = (await response.json()) as {
-        ok?: boolean;
-        enquiryId?: string;
-        message?: string;
-        whatsappUrl?: string | null;
-        error?: string;
-        fieldErrors?: Record<string, string>;
-      };
-
-      if (!response.ok) {
-        if (result.fieldErrors) {
-          setFieldErrors(result.fieldErrors);
-        }
-        setFormError(result.error || "Unable to submit your enquiry right now. Please try again.");
-        return;
-      }
-
-      trackAnalyticsEvent("enquiry_submitted", {
-        enquiry_type: enquiryType,
-        source_page: sourcePage,
-      });
-
-      setSuccessData({
-        enquiryId: result.enquiryId || "confirmed",
-        message: result.message || "Your enquiry has been received.",
-        whatsappUrl: result.whatsappUrl ?? directWhatsappUrl,
-      });
-      setName("");
-      setEmail("");
-      setPhone("");
-      setOrganisation("");
-      setMessage("");
-      setWebsiteHoneypot("");
-    } catch {
-      setFormError("Network error while submitting your enquiry. Please try again.");
-    } finally {
-      setSubmitting(false);
+      return;
     }
+
+    const typeLabel = selectedOption?.label ?? enquiryType;
+    const formattedSummary = [
+      `Helping Hands Enquiry — ${typeLabel}`,
+      `Name: ${clientCheck.data.name}`,
+      `Email: ${clientCheck.data.email}`,
+      `Phone / WhatsApp: ${clientCheck.data.phone}`,
+      `Organisation: ${clientCheck.data.organisation || "Not specified"}`,
+      `Source Page: ${sourcePage}`,
+      ``,
+      `Details:`,
+      clientCheck.data.message,
+    ].join("\n");
+
+    const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+
+    if (formEndpoint) {
+      setSubmitting(true);
+      try {
+        const res = await fetch(formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: clientCheck.data.name,
+            email: clientCheck.data.email,
+            phone: clientCheck.data.phone,
+            organisation: clientCheck.data.organisation,
+            enquiryType: typeLabel,
+            message: clientCheck.data.message,
+            sourcePage,
+          }),
+        });
+
+        if (!res.ok) {
+          setFormError("Unable to send enquiry to the configured endpoint. Please try again.");
+          return;
+        }
+      } catch {
+        setFormError("Network error while sending your enquiry. Please try again.");
+        return;
+      } finally {
+        setSubmitting(false);
+      }
+    }
+
+    const fullWhatsappUrl = buildWhatsappUrl(
+      whatsappNumber,
+      enquiryType,
+      `${clientCheck.data.name}${clientCheck.data.organisation ? ` — ${clientCheck.data.organisation}` : ""}: ${clientCheck.data.message}`
+    );
+
+    const mailtoUrl = officialEmail
+      ? `mailto:${officialEmail}?subject=${encodeURIComponent(
+          `[Helping Hands] ${typeLabel} — ${clientCheck.data.name}`
+        )}&body=${encodeURIComponent(formattedSummary)}`
+      : null;
+
+    trackAnalyticsEvent("enquiry_submitted", {
+      enquiry_type: enquiryType,
+      source_page: sourcePage,
+    });
+
+    setSubmittedState({
+      mode: formEndpoint ? "endpoint" : "static_summary",
+      formattedSummary,
+      whatsappUrl: fullWhatsappUrl,
+      mailtoUrl,
+    });
+
+    setName("");
+    setEmail("");
+    setPhone("");
+    setOrganisation("");
+    setMessage("");
+    setWebsiteHoneypot("");
   };
 
   const handleCopyContext = async () => {
@@ -140,11 +201,20 @@ export function UnifiedEnquiryForm({
       setCopiedContext(true);
       window.setTimeout(() => setCopiedContext(false), 2000);
     } catch {
-      // Clipboard blocked in restricted browser contexts
+      // Clipboard blocked in restricted context
     }
   };
 
-  const selectedOption = ENQUIRY_TYPE_OPTIONS.find((item) => item.value === enquiryType);
+  const handleCopySummary = async () => {
+    if (!submittedState) return;
+    try {
+      await navigator.clipboard.writeText(submittedState.formattedSummary);
+      setCopiedSummary(true);
+      window.setTimeout(() => setCopiedSummary(false), 2000);
+    } catch {
+      // Clipboard blocked in restricted context
+    }
+  };
 
   return (
     <div className="glass-card p-6 sm:p-8">
@@ -153,14 +223,12 @@ export function UnifiedEnquiryForm({
           Structured Enquiry Router
         </p>
         <h2 className="mt-2 font-heading text-2xl font-bold text-[#F8FAFC]">
-          Send an Institutional or Programme Enquiry
+          Prepare or Send an Institutional Enquiry
         </h2>
-        <p className="mt-2 text-sm text-[#A1A1AA]">
-          {selectedOption?.description}
-        </p>
+        <p className="mt-2 text-sm text-[#A1A1AA]">{selectedOption?.description}</p>
       </div>
 
-      {successData && (
+      {submittedState && (
         <div
           role="status"
           aria-live="polite"
@@ -169,25 +237,65 @@ export function UnifiedEnquiryForm({
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.75] text-[#10B981]" />
             <div className="flex-1">
-              <p className="font-semibold text-[#10B981]">Enquiry Recorded Successfully</p>
-              <p className="mt-1 text-[#F8FAFC]">{successData.message}</p>
-              <p className="mt-2 font-mono text-xs text-[#A1A1AA]">
-                Reference ID: {successData.enquiryId}
+              <p className="font-semibold text-[#10B981]">
+                {submittedState.mode === "endpoint"
+                  ? "Enquiry Sent Successfully"
+                  : "Enquiry Validated & Ready to Dispatch"}
               </p>
-              {successData.whatsappUrl && (
-                <a
-                  href={successData.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackAnalyticsEvent("whatsapp_clicked", { enquiry_type: enquiryType })
-                  }
-                  className="mt-3 inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#0B0B0F] transition-opacity hover:opacity-90"
+              <p className="mt-1 text-xs leading-relaxed text-[#F8FAFC]">
+                {submittedState.mode === "endpoint"
+                  ? "Thank you for contacting Helping Hands. Your enquiry has been submitted."
+                  : "Your structured enquiry is validated and formatted below. Copy it or send directly via email or WhatsApp once official channels are active."}
+              </p>
+
+              <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg border border-white/10 bg-[#0B0B0F] p-3 font-mono text-[11px] text-[#A1A1AA]">
+                {submittedState.formattedSummary}
+              </pre>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-[#13131A] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#A855F7]"
                 >
-                  <MessageCircle className="h-4 w-4 stroke-[1.75]" />
-                  <span>Continue on WhatsApp</span>
-                </a>
-              )}
+                  {copiedSummary ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                      <span>Copied Enquiry</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
+                      <span>Copy Formatted Enquiry</span>
+                    </>
+                  )}
+                </button>
+
+                {submittedState.mailtoUrl && (
+                  <a
+                    href={submittedState.mailtoUrl}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#7C3AED] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#A855F7]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>Open Email Draft</span>
+                  </a>
+                )}
+
+                {submittedState.whatsappUrl && (
+                  <a
+                    href={submittedState.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackAnalyticsEvent("whatsapp_clicked", { enquiry_type: enquiryType })
+                    }
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#0B0B0F] hover:opacity-90"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -366,7 +474,7 @@ export function UnifiedEnquiryForm({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-[#7C3AED] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#A855F7] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Send className="h-4 w-4 stroke-[1.75]" />
-            <span>{submitting ? "Submitting Enquiry..." : "Submit Enquiry"}</span>
+            <span>{submitting ? "Sending Enquiry..." : "Prepare & Validate Enquiry"}</span>
           </button>
 
           {directWhatsappUrl ? (

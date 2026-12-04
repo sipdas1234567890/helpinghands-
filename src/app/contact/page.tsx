@@ -1,14 +1,12 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, Globe } from "lucide-react";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { ENQUIRY_TYPE_OPTIONS } from "@/lib/validation";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { UnifiedEnquiryForm } from "@/components/forms/UnifiedEnquiryForm";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Contact Helping Hands | Enquiries, Pilots, Programmes & Partnerships",
@@ -17,8 +15,8 @@ export const metadata = createPageMetadata({
   path: "/contact",
 });
 
-export default async function ContactPage() {
-  const config = await getSiteConfig();
+export default function ContactPage() {
+  const config = getSiteConfig();
   const generalWhatsappUrl = buildWhatsappUrl(config.whatsappNumber, "general");
 
   const confirmedSocials = [
@@ -68,6 +66,7 @@ export default async function ContactPage() {
               >
                 <UnifiedEnquiryForm
                   whatsappNumber={config.whatsappNumber}
+                  officialEmail={config.officialEmail}
                   sourcePage="/contact"
                 />
               </Suspense>
@@ -148,8 +147,8 @@ export default async function ContactPage() {
                         </p>
                         <p className="mt-1.5">
                           Official email, phone/WhatsApp number, confirmed office/lab location, and
-                          social URLs will appear here immediately once configured in the Founder
-                          Admin CMS. All enquiries submitted via the form above are saved directly.
+                          social URLs will appear here upon final Founder sign-off. You can prepare
+                          and copy a structured enquiry using the form alongside.
                         </p>
                       </div>
                     )}

@@ -1,12 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, CheckCircle2, Cpu, GraduationCap, Rocket, School } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title:
@@ -16,8 +14,9 @@ export const metadata = createPageMetadata({
   path: "/programmes",
 });
 
-export default async function ProgrammesPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function ProgrammesPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
   const hackathonProgrammes = store.programmes.filter((p) => p.track === "hackathon-startup");
   const edtechProgrammes = store.programmes.filter((p) => p.track === "edtech-training");
 

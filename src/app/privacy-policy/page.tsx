@@ -1,20 +1,18 @@
 import React from "react";
 import { ShieldAlert } from "lucide-react";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Privacy Policy | Helping Hands – A Voice for Voiceless",
   description:
-    "Read how Helping Hands collects, protects, retains, and processes enquiry form submissions, essential security cookies, and optional consent-gated analytics.",
+    "Read how Helping Hands handles enquiry form details, essential local browser preferences, and optional consent-gated analytics.",
   path: "/privacy-policy",
 });
 
-export default async function PrivacyPolicyPage() {
-  const config = await getSiteConfig();
+export default function PrivacyPolicyPage() {
+  const config = getSiteConfig();
   const entityDisplay = config.legalEntityName || "Helping Hands";
 
   return (
@@ -57,23 +55,22 @@ export default async function PrivacyPolicyPage() {
               2. How We Use &amp; Retain Submitted Information
             </h2>
             <p className="mt-3">
-              Submitted enquiries are used strictly to evaluate and respond to your pilot,
-              programme, or institutional collaboration request. Records are stored securely and
-              reviewed only by authorised administrators. We do not sell, rent, or broker contact
-              information to third-party advertisers. Enquiry data is retained only as long as
-              necessary for active coordination or statutory record obligations.
+              On this static website, enquiry form inputs are validated directly in your browser so
+              you can format, copy, or initiate an email/WhatsApp message (or send via an optional
+              configured form endpoint). Helping Hands does not sell, rent, or broker contact
+              information to third-party advertisers.
             </p>
           </article>
 
           <article className="glass-card-subtle p-6 sm:p-8">
             <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
-              3. Cookies &amp; Optional Analytics Consent
+              3. Local Preferences &amp; Optional Analytics Consent
             </h2>
             <p className="mt-3">
-              We use essential security and session storage mechanisms required for site protection,
-              rate limiting, and administrator authentication. Optional analytics events (such as
-              measuring enquiry form completion or WhatsApp CTA engagement) run only when
-              measurement is configured and you opt in via our privacy banner.
+              We store your cookie/analytics preference locally in your browser (`localStorage`).
+              Optional analytics events (such as measuring enquiry preparation or WhatsApp CTA
+              engagement) run only when measurement is configured and you opt in via our privacy
+              banner.
             </p>
           </article>
 
@@ -82,10 +79,10 @@ export default async function PrivacyPolicyPage() {
               4. Security Practices &amp; User Rights
             </h2>
             <p className="mt-3">
-              All forms enforce client and server schema validation, hidden honeypot spam
-              mitigation, rate limiting, and transport security headers. You may request access to,
-              correction of, or deletion of your submitted enquiry records at any time by
-              contacting {config.officialEmail || "our team via the Contact page"}.
+              Forms enforce client-side schema validation and static transport security headers at
+              the hosting edge. You may request access to, correction of, or deletion of any
+              shared correspondence at any time by contacting{" "}
+              {config.officialEmail || "our team via the Contact page"}.
             </p>
           </article>
         </div>

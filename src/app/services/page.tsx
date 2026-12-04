@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cpu, GraduationCap, HandHeart, Rocket } from "lucide-react";
 import { BUSINESS_VERTICALS, SUPPORTING_CAPABILITIES } from "@/data/seed";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
@@ -15,8 +15,8 @@ export const metadata = createPageMetadata({
   path: "/services",
 });
 
-export default async function ServicesPage() {
-  const config = await getSiteConfig();
+export default function ServicesPage() {
+  const config = getSiteConfig();
 
   return (
     <div>

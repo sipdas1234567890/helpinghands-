@@ -1,11 +1,9 @@
 import React, { Suspense } from "react";
 import { Briefcase, MapPin, Layers } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { UnifiedEnquiryForm } from "@/components/forms/UnifiedEnquiryForm";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Careers & Join Our Team | Helping Hands – A Voice for Voiceless",
@@ -14,8 +12,9 @@ export const metadata = createPageMetadata({
   path: "/careers",
 });
 
-export default async function CareersPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function CareersPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>
@@ -82,6 +81,7 @@ export default async function CareersPage() {
               >
                 <UnifiedEnquiryForm
                   whatsappNumber={config.whatsappNumber}
+                  officialEmail={config.officialEmail}
                   sourcePage="/careers"
                   defaultType="general"
                 />

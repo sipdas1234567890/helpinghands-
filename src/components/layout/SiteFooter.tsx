@@ -158,13 +158,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
               Privacy Policy
             </Link>
             <Link href="/terms-and-conditions" className="hover:text-[#F8FAFC]">
-              Terms & Conditions
+              Terms &amp; Conditions
             </Link>
             <Link href="/blog" className="hover:text-[#F8FAFC]">
               Blog / Insights
-            </Link>
-            <Link href="/admin" className="hover:text-[#C084FC]">
-              Admin CMS
             </Link>
           </div>
         </div>

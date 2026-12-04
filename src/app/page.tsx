@@ -14,13 +14,11 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { BUSINESS_VERTICALS, SUPPORTING_CAPABILITIES } from "@/data/seed";
-import { readCmsStore, getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { GloveComArchitectureVisual } from "@/components/visuals/GloveComArchitectureVisual";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title:
@@ -30,8 +28,9 @@ export const metadata = createPageMetadata({
   path: "/",
 });
 
-export default async function HomePage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function HomePage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
   const glovecom = store.products[0];
   const featuredMilestones = store.achievements.filter((m) => m.featured).slice(0, 6);
   const verifiedTestimonials = config.testimonials.filter((t) => t.writtenPermissionConfirmed);

@@ -7,7 +7,7 @@ import { LenisProvider } from "@/components/providers/LenisProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { buildOrganizationJsonLd, getSiteUrl } from "@/lib/seo";
 
 const plusJakarta = localFont({
@@ -94,12 +94,12 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const config = await getSiteConfig();
+  const config = getSiteConfig();
   const orgJsonLd = buildOrganizationJsonLd(config.officialEmail || undefined);
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 

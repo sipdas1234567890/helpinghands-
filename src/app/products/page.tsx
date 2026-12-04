@@ -1,13 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Layers, ShieldCheck, Stethoscope } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { GloveComArchitectureVisual } from "@/components/visuals/GloveComArchitectureVisual";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Products | Assistive Technology Portfolio – Helping Hands",
@@ -16,8 +14,9 @@ export const metadata = createPageMetadata({
   path: "/products",
 });
 
-export default async function ProductsPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function ProductsPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>

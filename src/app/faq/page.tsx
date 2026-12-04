@@ -1,13 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { FaqAccordionClient } from "@/components/faq/FaqAccordionClient";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "FAQ | GloveCom, Pilots, Programmes & Partnerships – Helping Hands",
@@ -16,8 +14,9 @@ export const metadata = createPageMetadata({
   path: "/faq",
 });
 
-export default async function FaqPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function FaqPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>

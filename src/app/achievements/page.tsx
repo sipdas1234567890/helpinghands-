@@ -1,13 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
 import { AchievementsTimelineClient } from "@/components/achievements/AchievementsTimelineClient";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Achievements & Recognition (2023–2026) | Helping Hands",
@@ -16,8 +14,9 @@ export const metadata = createPageMetadata({
   path: "/achievements",
 });
 
-export default async function AchievementsPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function AchievementsPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>
@@ -34,8 +33,7 @@ export default async function AchievementsPage() {
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
             <span>
               Documentary Verification Governance: Each item carries its documentary sign-off status
-              and can be updated directly inside the Founder Admin CMS once certificates and
-              institutional approvals are archived.
+              and is updated once certificates and institutional approvals are archived.
             </span>
           </div>
         </div>

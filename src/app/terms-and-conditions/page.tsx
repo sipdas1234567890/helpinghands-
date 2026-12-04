@@ -1,10 +1,8 @@
 import React from "react";
 import { ShieldAlert } from "lucide-react";
-import { getSiteConfig } from "@/lib/cms-store";
+import { getSiteConfig } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Terms & Conditions | Helping Hands – A Voice for Voiceless",
@@ -13,8 +11,8 @@ export const metadata = createPageMetadata({
   path: "/terms-and-conditions",
 });
 
-export default async function TermsAndConditionsPage() {
-  const config = await getSiteConfig();
+export default function TermsAndConditionsPage() {
+  const config = getSiteConfig();
   const entityDisplay = config.legalEntityName || "Helping Hands";
 
   return (

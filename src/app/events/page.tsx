@@ -1,12 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
-import { getSiteConfig, readCmsStore } from "@/lib/cms-store";
+import { getSiteConfig, getSiteData } from "@/lib/site-data";
 import { createPageMetadata } from "@/lib/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FinalCtaSection } from "@/components/ui/FinalCtaSection";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Events, Workshops & Pilot Sessions | Helping Hands",
@@ -15,8 +13,9 @@ export const metadata = createPageMetadata({
   path: "/events",
 });
 
-export default async function EventsPage() {
-  const [config, store] = await Promise.all([getSiteConfig(), readCmsStore()]);
+export default function EventsPage() {
+  const config = getSiteConfig();
+  const store = getSiteData();
 
   return (
     <div>
