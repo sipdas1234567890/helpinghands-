@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0B0B0F;
+  --color-surface: #13131A;
+  --color-surface-elevated: #181822;
+  --color-accent: #7C3AED;
+  --color-accent-bright: #A855F7;
+  --color-accent-soft: #C084FC;
+  --color-ink: #F8FAFC;
+  --color-ink-muted: #A1A1AA;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0B0B0F;
+  --bg-surface: #13131A;
+  --glass-bg: rgba(24, 24, 34, 0.72);
+  --glass-border: rgba(168, 85, 247, 0.22);
+  --accent-primary: #7C3AED;
+  --accent-highlight: #A855F7;
+  --accent-soft: #C084FC;
+  --text-primary: #F8FAFC;
+  --text-muted: #A1A1AA;
+}
+
+html {
+  background-color: #0B0B0F;
+  color: #F8FAFC;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0B0B0F;
+  color: #F8FAFC;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Typography hierarchy */
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.measure-prose {
+  max-width: 70ch;
+}
+
+/* Restrained dark glassmorphism */
+.glass-card {
+  background: rgba(24, 24, 34, 0.72);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+}
+
+.glass-card-subtle {
+  background: rgba(19, 19, 26, 0.85);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 14px;
+}
+
+.glass-header {
+  background: rgba(11, 11, 15, 0.82);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Subtle architectural grid and violet aura */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 250, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.ambient-violet-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(124, 58, 237, 0.16) 0%,
+    rgba(168, 85, 247, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #A855F7;
+  outline-offset: 2px;
+}
+
+/* Anchor scroll margin for sticky 72px header */
+[id] {
+  scroll-margin-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
