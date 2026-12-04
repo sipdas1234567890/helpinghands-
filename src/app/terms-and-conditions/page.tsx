@@ -36,22 +36,22 @@ export default function TermsAndConditionsPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-[1.75] text-[#A1A1AA] sm:px-6 sm:text-base lg:px-8">
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+      <section className="light-section py-14 sm:py-16">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-[1.75] text-[#475569] sm:px-6 sm:text-base lg:px-8">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               1. Acceptable Website Use
             </h2>
             <p className="mt-3">
               By accessing this website operated by {entityDisplay}, you agree to use it strictly for
               lawful informational, educational, pilot evaluation, and institutional partnership
               enquiries. Automated scraping, spam form submissions, credential probing, or attempts
-              to bypass rate limiting or security controls are strictly prohibited.
+              to bypass security controls are strictly prohibited.
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               2. Intellectual Property &amp; Trademarks
             </h2>
             <p className="mt-3">
@@ -62,8 +62,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               3. Informational &amp; Clinical Pilot Disclaimers
             </h2>
             <p className="mt-3">
@@ -75,8 +75,8 @@ export default function TermsAndConditionsPage() {
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               4. Governing Law &amp; Jurisdiction
             </h2>
             <p className="mt-3">

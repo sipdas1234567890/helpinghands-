@@ -20,7 +20,7 @@ export default function AboutPage() {
 
   return (
     <div>
-      {/* 1. Company Intro */}
+      {/* 1. Company Intro (Dark Hero) */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -32,21 +32,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Our Story & 3. Vision & Mission */}
-      <section className="py-16 sm:py-20">
+      {/* 2. Our Story & 3. Vision & Mission (White Section) */}
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C084FC]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
                 Our Story
               </p>
-              <h2 className="mt-3 font-heading text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[#0B0B0F] sm:text-3xl">
                 Built on Disciplined, Execution-First Engineering
               </h2>
-              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#A1A1AA]">
-                Helping Hands operates under the tagline <strong className="text-[#F8FAFC]">A Voice for Voiceless</strong>, positioned firmly as <strong className="text-[#F8FAFC]">An Assistive Technology, Innovation &amp; EdTech Startup</strong>.
+              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#475569]">
+                Helping Hands operates under the tagline{" "}
+                <strong className="text-[#0B0B0F]">A Voice for Voiceless</strong>, positioned firmly
+                as{" "}
+                <strong className="text-[#0B0B0F]">
+                  An Assistive Technology, Innovation &amp; EdTech Startup
+                </strong>
+                .
               </p>
-              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#A1A1AA]">
+              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#475569]">
                 Progress across state and national competitions, incubation at IIT Madras Nirmaan
                 (2026), and doctor validation and pilot testing with Jalappa Foundation (2026)
                 shaped our disciplined, execution-first culture.
@@ -54,23 +60,23 @@ export default function AboutPage() {
             </div>
 
             <div className="grid gap-5 lg:col-span-6">
-              <div className="glass-card p-6 sm:p-7">
-                <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+              <div className="light-card p-6 sm:p-7">
+                <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                   <Compass className="h-4 w-4 stroke-[1.6]" />
                   <span>Vision</span>
                 </div>
-                <p className="mt-3 text-base leading-relaxed text-[#F8FAFC]">
+                <p className="mt-3 text-base leading-relaxed text-[#0F172A]">
                   A world where communication barriers do not limit human potential, and practical
                   innovation and hands-on learning thrive in every institution.
                 </p>
               </div>
 
-              <div className="glass-card p-6 sm:p-7">
-                <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+              <div className="light-card p-6 sm:p-7">
+                <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                   <Target className="h-4 w-4 stroke-[1.6]" />
                   <span>Mission</span>
                 </div>
-                <p className="mt-3 text-base leading-relaxed text-[#F8FAFC]">
+                <p className="mt-3 text-base leading-relaxed text-[#0F172A]">
                   To build accessible assistive technologies led by GloveCom, nurture student and
                   founder innovation from idea to pitch-ready execution, and deliver practical
                   hardware and EdTech learning that builds real technical confidence.
@@ -81,46 +87,46 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Purpose, 5. Problem We Aim to Solve & 6. Our Approach */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* 4. Purpose, 5. Problem We Aim to Solve & 6. Our Approach (Off-White Section) */}
+      <section className="light-section-tinted border-y border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="glass-card-subtle p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card p-6">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 Our Purpose
               </p>
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F]">
                 Inclusive Tools &amp; Structured Execution
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 Our purpose is to create assistive tools that support inclusive communication while
                 helping students, institutions, and emerging entrepreneurs turn curiosity into
                 structured execution.
               </p>
             </div>
 
-            <div className="glass-card-subtle p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card p-6">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 The Problem We Aim to Solve
               </p>
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F]">
                 Bridging Communication &amp; Theory Gaps
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 We address everyday communication friction faced by speech- and hearing-impaired
                 individuals alongside the gap between passive classroom theory and practical
                 hardware and startup execution.
               </p>
             </div>
 
-            <div className="glass-card-subtle p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card p-6">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 Our Approach
               </p>
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F]">
                 Outcome-Driven Technical Focus
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 We stay focused on our three core business verticals and apply{" "}
                 {SUPPORTING_CAPABILITIES.join(", ")} strictly where they directly serve user
                 outcomes.
@@ -130,8 +136,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. Our Three Verticals */}
-      <section className="py-16 sm:py-20">
+      {/* 7. Our Three Verticals (Dark Matte Section) */}
+      <section className="bg-[#0B0B0F] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Focused Architecture"
@@ -156,44 +162,45 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 8. Founder & 9. Team Introduction */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* 8. Founder & 9. Team Introduction (Crisp White Section) */}
+      <section className="light-section border-y border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            tone="light"
             eyebrow="Leadership & Core Contributors"
             title="Founder & Team"
             description="Only confirmed founder biographies, portraits, and consenting team member roles are published on Helping Hands."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
-            <div className="glass-card p-6 sm:p-8 lg:col-span-6">
+            <div className="light-card p-6 sm:p-8 lg:col-span-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#A855F7]/30 bg-[#7C3AED]/15 text-[#C084FC]">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#7C3AED]/25 bg-[#F5F3FF] text-[#6D28D9]">
                   <UserCheck className="h-6 w-6 stroke-[1.6]" />
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C084FC]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                     Founder Introduction
                   </span>
-                  <h3 className="mt-1 font-heading text-xl font-bold text-[#F8FAFC]">
+                  <h3 className="mt-1 font-heading text-xl font-bold text-[#0B0B0F]">
                     {config.founder.name}
                   </h3>
-                  <p className="text-sm text-[#A1A1AA]">{config.founder.role}</p>
+                  <p className="text-sm text-[#475569]">{config.founder.role}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">{config.founder.bio}</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#475569]">{config.founder.bio}</p>
               {!config.founder.isConfirmed && (
-                <p className="mt-4 rounded-lg border border-[#F59E0B]/25 bg-[#F59E0B]/10 px-3 py-2 font-mono text-[11px] text-[#F59E0B]">
+                <p className="mt-4 rounded-lg border border-[#F59E0B]/40 bg-[#FFFBEB] px-3 py-2 font-mono text-[11px] text-[#B45309]">
                   Founder name, portrait &amp; verified biography will be published here upon final
                   Founder handover sign-off.
                 </p>
               )}
             </div>
 
-            <div className="glass-card-subtle p-6 sm:p-8 lg:col-span-6">
+            <div className="light-card-subtle p-6 sm:p-8 lg:col-span-6">
               <div className="flex items-center gap-3">
-                <Users className="h-5 w-5 stroke-[1.6] text-[#C084FC]" />
-                <h3 className="font-heading text-xl font-bold text-[#F8FAFC]">
+                <Users className="h-5 w-5 stroke-[1.6] text-[#6D28D9]" />
+                <h3 className="font-heading text-xl font-bold text-[#0B0B0F]">
                   Core Team &amp; Contributors
                 </h3>
               </div>
@@ -203,25 +210,25 @@ export default function AboutPage() {
                   {confirmedTeam.map((member) => (
                     <div
                       key={member.id}
-                      className="rounded-xl border border-white/10 bg-[#0B0B0F] p-4"
+                      className="rounded-xl border border-slate-200 bg-white p-4"
                     >
-                      <p className="font-heading text-base font-semibold text-[#F8FAFC]">
+                      <p className="font-heading text-base font-semibold text-[#0B0B0F]">
                         {member.name}
                       </p>
-                      <p className="text-xs text-[#C084FC]">{member.role}</p>
-                      <p className="mt-2 text-xs text-[#A1A1AA]">{member.focus}</p>
+                      <p className="text-xs font-medium text-[#6D28D9]">{member.role}</p>
+                      <p className="mt-2 text-xs text-[#475569]">{member.focus}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#A1A1AA]">
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#475569]">
                   <p>
                     Confirmed core team member names, verified roles, and consented portraits are
                     being compiled for the founder handover release.
                   </p>
                   <Link
                     href="/careers"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C084FC] hover:text-[#F8FAFC]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D28D9] hover:text-[#0B0B0F]"
                   >
                     <span>Explore contributor &amp; internship roles</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -233,8 +240,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 10. Journey & Milestones Summary */}
-      <section className="py-16 sm:py-20">
+      {/* 10. Journey & Milestones Summary + Final CTA (Dark Section) */}
+      <section className="bg-[#0B0B0F] pt-16 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-card flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-10">
             <div className="max-w-2xl">
@@ -259,9 +266,9 @@ export default function AboutPage() {
             </Link>
           </div>
         </div>
-      </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </section>
     </div>
   );
 }

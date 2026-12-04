@@ -98,10 +98,34 @@ h4,
 }
 
 .glass-header {
-  background: rgba(11, 11, 15, 0.82);
+  background: rgba(11, 11, 15, 0.86);
   border-bottom: 1px solid rgba(168, 85, 247, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+
+/* Clean light surfaces & cards for alternating dark/white section rhythm */
+.light-section {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+.light-section-tinted {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+.light-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.1);
+}
+
+.light-card-subtle {
+  background-color: #F8FAFC;
+  border: 1px solid rgba(124, 58, 237, 0.16);
+  border-radius: 14px;
 }
 
 /* Subtle architectural grid and violet aura */

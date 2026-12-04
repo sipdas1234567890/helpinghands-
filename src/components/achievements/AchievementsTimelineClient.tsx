@@ -20,15 +20,15 @@ const GROUPS: Array<"All" | AchievementFilterGroup> = [
 function getGroupBadgeStyle(group: AchievementFilterGroup): string {
   switch (group) {
     case "Wins":
-      return "border-[#A855F7]/40 bg-[#7C3AED]/20 text-[#C084FC]";
+      return "border-[#7C3AED]/30 bg-[#F5F3FF] text-[#6D28D9]";
     case "Clinical Validation":
-      return "border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]";
+      return "border-[#10B981]/35 bg-[#ECFDF5] text-[#047857]";
     case "Incubation":
-      return "border-[#A855F7]/50 bg-[#A855F7]/20 text-[#F8FAFC]";
+      return "border-[#7C3AED]/40 bg-[#EDE9FE] text-[#5B21B6]";
     case "Finalists":
-      return "border-white/20 bg-white/[0.06] text-[#F8FAFC]";
+      return "border-slate-300 bg-slate-100 text-slate-800";
     default:
-      return "border-white/15 bg-[#13131A] text-[#A1A1AA]";
+      return "border-slate-200 bg-[#F8FAFC] text-[#475569]";
   }
 }
 
@@ -81,21 +81,21 @@ export function AchievementsTimelineClient({
             note: "Documentary audit",
           },
         ].map((stat) => (
-          <div key={stat.label} className="glass-card-subtle p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA]">
+          <div key={stat.label} className="light-card-subtle p-5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#475569]">
               {stat.label}
             </p>
-            <p className="mt-2 font-heading text-3xl font-bold text-[#F8FAFC]">{stat.value}</p>
-            <p className="mt-1 text-xs text-[#C084FC]">{stat.note}</p>
+            <p className="mt-2 font-heading text-3xl font-bold text-[#0B0B0F]">{stat.value}</p>
+            <p className="mt-1 text-xs font-medium text-[#6D28D9]">{stat.note}</p>
           </div>
         ))}
       </div>
 
       {/* Filter Controls */}
-      <div className="glass-card mt-8 p-5">
+      <div className="light-card mt-8 p-5">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
               <Filter className="h-3.5 w-3.5 stroke-[1.6]" />
               <span>Filter by Year</span>
             </div>
@@ -108,10 +108,10 @@ export function AchievementsTimelineClient({
                     type="button"
                     onClick={() => setSelectedYear(yr)}
                     aria-pressed={active}
-                    className={`min-h-[40px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
                       active
                         ? "bg-[#7C3AED] text-white"
-                        : "border border-white/10 bg-[#13131A] text-[#A1A1AA] hover:border-white/25 hover:text-[#F8FAFC]"
+                        : "border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:border-[#7C3AED]/40 hover:text-[#0B0B0F]"
                     }`}
                   >
                     {yr}
@@ -122,7 +122,7 @@ export function AchievementsTimelineClient({
           </div>
 
           <div className="flex-1 lg:max-w-2xl">
-            <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
               Filter by Recognition Category
             </div>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -137,7 +137,7 @@ export function AchievementsTimelineClient({
                     className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
                         ? "bg-[#7C3AED] text-white"
-                        : "border border-white/10 bg-[#13131A] text-[#A1A1AA] hover:border-white/25 hover:text-[#F8FAFC]"
+                        : "border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:border-[#7C3AED]/40 hover:text-[#0B0B0F]"
                     }`}
                   >
                     {group}
@@ -150,9 +150,9 @@ export function AchievementsTimelineClient({
       </div>
 
       {/* Results Count */}
-      <div className="mt-6 flex items-center justify-between text-sm text-[#A1A1AA]">
+      <div className="mt-6 flex items-center justify-between text-sm text-[#475569]">
         <span>
-          Showing <strong className="text-[#F8FAFC]">{filtered.length}</strong> of{" "}
+          Showing <strong className="text-[#0B0B0F]">{filtered.length}</strong> of{" "}
           {milestones.length} timeline milestones
         </span>
         {(selectedYear !== "All" || selectedGroup !== "All") && (
@@ -162,7 +162,7 @@ export function AchievementsTimelineClient({
               setSelectedYear("All");
               setSelectedGroup("All");
             }}
-            className="text-xs font-medium text-[#C084FC] underline underline-offset-4 hover:text-[#F8FAFC]"
+            className="text-xs font-semibold text-[#6D28D9] underline underline-offset-4 hover:text-[#0B0B0F]"
           >
             Reset Filters
           </button>
@@ -171,23 +171,23 @@ export function AchievementsTimelineClient({
 
       {/* Chronological Timeline List */}
       {filtered.length === 0 ? (
-        <div className="glass-card-subtle mt-6 p-8 text-center text-sm text-[#A1A1AA]">
+        <div className="light-card-subtle mt-6 p-8 text-center text-sm text-[#475569]">
           No milestones match the selected year and category combination.
         </div>
       ) : (
-        <ol className="relative mt-6 space-y-4 border-l border-[#A855F7]/25 pl-6 sm:pl-8">
+        <ol className="relative mt-6 space-y-4 border-l-2 border-[#7C3AED]/25 pl-6 sm:pl-8">
           {filtered.map((item) => {
             const isVerified = item.verificationStatus === "verified";
             return (
               <li key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0B0B0F] bg-[#A855F7] sm:-left-[39px]"
+                  className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#7C3AED] sm:-left-[39px]"
                 />
-                <article className="glass-card-subtle p-5 transition-colors duration-200 hover:border-[#A855F7]/35 sm:p-6">
+                <article className="light-card p-5 transition-colors duration-200 hover:border-[#7C3AED]/40 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-xs font-semibold text-[#F8FAFC]">
+                      <span className="rounded-md bg-[#0B0B0F] px-2.5 py-1 font-mono text-xs font-semibold text-white">
                         {item.year}
                       </span>
                       <span
@@ -201,19 +201,19 @@ export function AchievementsTimelineClient({
                     </div>
 
                     {isVerified ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] text-[#10B981]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/35 bg-[#ECFDF5] px-2.5 py-1 font-mono text-[11px] text-[#047857]">
                         <CheckCircle2 className="h-3.5 w-3.5 stroke-[1.75]" />
                         <span>Documentary Record Verified</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2.5 py-1 font-mono text-[11px] text-[#F59E0B]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#FFFBEB] px-2.5 py-1 font-mono text-[11px] text-[#B45309]">
                         <Clock className="h-3.5 w-3.5 stroke-[1.75]" />
                         <span>{item.verificationNote}</span>
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-3 font-heading text-lg font-semibold text-[#F8FAFC] sm:text-xl">
+                  <h3 className="mt-3 font-heading text-lg font-bold text-[#0B0B0F] sm:text-xl">
                     {item.title}
                   </h3>
                 </article>

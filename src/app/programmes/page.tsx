@@ -22,7 +22,7 @@ export default function ProgrammesPage() {
 
   return (
     <div>
-      {/* 1. Programmes Overview */}
+      {/* 1. Programmes Overview (Dark Hero) */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -58,10 +58,11 @@ export default function ProgrammesPage() {
         </div>
       </section>
 
-      {/* 2. Hackathon, Innovation & Startup Development Tracks */}
-      <section id="hackathon-tracks" className="py-16 sm:py-20">
+      {/* 2. Hackathon, Innovation & Startup Development Tracks (Crisp White Section) */}
+      <section id="hackathon-tracks" className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            tone="light"
             eyebrow="Vertical 2 • Track Portfolio"
             title="Hackathon, Innovation & Startup Development Tracks"
             description="Helping students, aspiring founders, and campus innovation cells move from raw curiosity to scoped MVPs, structured Business Model Canvases, and clear jury pitches."
@@ -69,34 +70,34 @@ export default function ProgrammesPage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {hackathonProgrammes.map((prog) => (
-              <article key={prog.id} className="glass-card flex flex-col justify-between p-6 sm:p-7">
+              <article key={prog.id} className="light-card flex flex-col justify-between p-6 sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                       {prog.audience}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC] sm:text-2xl">
+                  <h3 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F] sm:text-2xl">
                     {prog.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">{prog.summary}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{prog.summary}</p>
 
-                  <ul className="mt-5 space-y-2 text-sm text-[#F8FAFC]">
+                  <ul className="mt-5 space-y-2 text-sm text-[#0F172A]">
                     {prog.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#059669]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-4">
+                <div className="mt-6 border-t border-slate-100 pt-4">
                   <div className="flex flex-wrap gap-2">
                     {prog.formats.map((fmt) => (
                       <span
                         key={fmt}
-                        className="rounded-md border border-white/10 bg-[#0B0B0F] px-2.5 py-1 font-mono text-[11px] text-[#A1A1AA]"
+                        className="rounded-md border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] text-[#475569]"
                       >
                         {fmt}
                       </span>
@@ -104,7 +105,7 @@ export default function ProgrammesPage() {
                   </div>
                   <Link
                     href={`/contact?type=${prog.ctaType}`}
-                    className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#C084FC] hover:text-[#F8FAFC]"
+                    className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#6D28D9] hover:text-[#0B0B0F]"
                   >
                     <span>Enquire About {prog.title}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -116,10 +117,10 @@ export default function ProgrammesPage() {
         </div>
       </section>
 
-      {/* 3. EdTech & Practical Technology Training Tracks */}
+      {/* 3. EdTech & Practical Technology Training Tracks (Deep Charcoal Dark Section) */}
       <section
         id="edtech-tracks"
-        className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20"
+        className="border-y border-white/[0.06] bg-[#13131A] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -175,37 +176,38 @@ export default function ProgrammesPage() {
         </div>
       </section>
 
-      {/* 4. School & College Engagement Models & 5. Programme Formats */}
-      <section id="engagement-models" className="py-16 sm:py-20">
+      {/* 4. School & College Engagement Models & 5. Programme Formats (Off-White Section) */}
+      <section id="engagement-models" className="light-section-tinted py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            tone="light"
             eyebrow="Institutional Engagement Models"
             title="Tailored Separately for Schools & Colleges"
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="glass-card-subtle p-7">
+            <div className="light-card p-7">
               <div className="flex items-center gap-3">
-                <School className="h-5 w-5 stroke-[1.6] text-[#C084FC]" />
-                <h3 className="font-heading text-2xl font-bold text-[#F8FAFC]">
+                <School className="h-5 w-5 stroke-[1.6] text-[#6D28D9]" />
+                <h3 className="font-heading text-2xl font-bold text-[#0B0B0F]">
                   School Programmes
                 </h3>
               </div>
-              <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-base leading-relaxed text-[#475569]">
                 Focus on age-appropriate electronics, robotics, physical hardware kits, game-based
                 learning, and foundational ideation so young students develop intuitive technical
                 curiosity safely.
               </p>
             </div>
 
-            <div className="glass-card-subtle p-7">
+            <div className="light-card p-7">
               <div className="flex items-center gap-3">
-                <GraduationCap className="h-5 w-5 stroke-[1.6] text-[#C084FC]" />
-                <h3 className="font-heading text-2xl font-bold text-[#F8FAFC]">
+                <GraduationCap className="h-5 w-5 stroke-[1.6] text-[#6D28D9]" />
+                <h3 className="font-heading text-2xl font-bold text-[#0B0B0F]">
                   College Programmes
                 </h3>
               </div>
-              <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-base leading-relaxed text-[#475569]">
                 Deliver deeper embedded systems, IoT, robotics, hackathon bootcamps, design
                 thinking, Business Model Canvas (BMC) preparation, MVP scoping, and pitch training
                 for degree and engineering cohorts.
@@ -213,16 +215,16 @@ export default function ProgrammesPage() {
             </div>
           </div>
 
-          <div className="glass-card mt-8 flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-9">
+          <div className="light-card mt-8 flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-9">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 <CalendarClock className="h-4 w-4 stroke-[1.6]" />
                 <span>Delivery Formats &amp; Institutional Customisation</span>
               </div>
-              <h3 className="mt-2 font-heading text-2xl font-bold text-[#F8FAFC]">
+              <h3 className="mt-2 font-heading text-2xl font-bold text-[#0B0B0F]">
                 1-Day Workshops, Bootcamps, Multi-Week Modules &amp; Custom Calendars
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                 Delivery formats span 1-day/multi-day workshops, bootcamps, multi-week lab modules,
                 and custom institutional programmes tailored to academic calendars. Specific module
                 durations, batch sizes, and commercial terms are confirmed per institution.
@@ -240,7 +242,9 @@ export default function ProgrammesPage() {
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

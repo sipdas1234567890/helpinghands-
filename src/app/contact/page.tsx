@@ -28,6 +28,7 @@ export default function ContactPage() {
 
   return (
     <div>
+      {/* Dark Hero */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -52,14 +53,14 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      {/* Light Contact Form & Direct Channels */}
+      <section className="light-section-tinted py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            {/* Main Categorised Form */}
             <div className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="glass-card p-8 text-sm text-[#A1A1AA]">
+                  <div className="light-card p-8 text-sm text-[#475569]">
                     Loading enquiry form...
                   </div>
                 }
@@ -72,25 +73,24 @@ export default function ContactPage() {
               </Suspense>
             </div>
 
-            {/* Direct Channels & Data Integrity Panel */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="glass-card-subtle p-6 sm:p-7">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C084FC]">
+              <div className="light-card p-6 sm:p-7">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
                   Direct Channels
                 </p>
-                <h2 className="mt-2 font-heading text-xl font-bold text-[#F8FAFC]">
+                <h2 className="mt-2 font-heading text-xl font-bold text-[#0B0B0F]">
                   Verified Contact Information
                 </h2>
 
                 <div className="mt-5 space-y-4 text-sm">
                   {config.officialEmail ? (
                     <div className="flex items-start gap-3">
-                      <Mail className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#C084FC]" />
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#6D28D9]" />
                       <div>
-                        <p className="text-xs text-[#A1A1AA]">Official Email</p>
+                        <p className="text-xs text-[#475569]">Official Email</p>
                         <a
                           href={`mailto:${config.officialEmail}`}
-                          className="font-medium text-[#F8FAFC] hover:text-[#C084FC]"
+                          className="font-medium text-[#0B0B0F] hover:text-[#6D28D9]"
                         >
                           {config.officialEmail}
                         </a>
@@ -100,12 +100,12 @@ export default function ContactPage() {
 
                   {config.officialPhone ? (
                     <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#C084FC]" />
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#6D28D9]" />
                       <div>
-                        <p className="text-xs text-[#A1A1AA]">Official Phone</p>
+                        <p className="text-xs text-[#475569]">Official Phone</p>
                         <a
                           href={`tel:${config.officialPhone}`}
-                          className="font-medium text-[#F8FAFC] hover:text-[#C084FC]"
+                          className="font-medium text-[#0B0B0F] hover:text-[#6D28D9]"
                         >
                           {config.officialPhone}
                         </a>
@@ -115,10 +115,10 @@ export default function ContactPage() {
 
                   {config.confirmedLocation ? (
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#C084FC]" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#6D28D9]" />
                       <div>
-                        <p className="text-xs text-[#A1A1AA]">Confirmed Location</p>
-                        <p className="font-medium text-[#F8FAFC]">{config.confirmedLocation}</p>
+                        <p className="text-xs text-[#475569]">Confirmed Location</p>
+                        <p className="font-medium text-[#0B0B0F]">{config.confirmedLocation}</p>
                       </div>
                     </div>
                   ) : null}
@@ -129,7 +129,7 @@ export default function ContactPage() {
                         href={generalWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-2.5 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#10B981]/50 bg-[#ECFDF5] px-4 py-2.5 text-sm font-semibold text-[#047857] hover:bg-[#D1FAE5]"
                       >
                         <MessageCircle className="h-4 w-4 stroke-[1.75]" />
                         <span>Direct WhatsApp Chat</span>
@@ -141,8 +141,8 @@ export default function ContactPage() {
                     !config.officialPhone &&
                     !config.confirmedLocation &&
                     !generalWhatsappUrl && (
-                      <div className="rounded-xl border border-white/10 bg-[#0B0B0F] p-4 text-xs leading-relaxed text-[#A1A1AA]">
-                        <p className="font-medium text-[#F8FAFC]">
+                      <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#475569]">
+                        <p className="font-semibold text-[#0B0B0F]">
                           Confirmed Direct Channels Pending Founder Sign-Off
                         </p>
                         <p className="mt-1.5">
@@ -154,9 +154,9 @@ export default function ContactPage() {
                     )}
 
                   {confirmedSocials.length > 0 && (
-                    <div className="border-t border-white/10 pt-4">
-                      <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA]">
-                        <Globe className="h-3.5 w-3.5 text-[#C084FC]" />
+                    <div className="border-t border-slate-100 pt-4">
+                      <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                        <Globe className="h-3.5 w-3.5 text-[#6D28D9]" />
                         <span>Official Social Channels</span>
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -166,7 +166,7 @@ export default function ContactPage() {
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-lg border border-white/10 bg-[#0B0B0F] px-3 py-1.5 text-xs text-[#F8FAFC] hover:border-[#A855F7]"
+                            className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs text-[#0B0B0F] hover:border-[#7C3AED]"
                           >
                             {social.label}
                           </a>
@@ -178,15 +178,15 @@ export default function ContactPage() {
               </div>
 
               {/* Enquiry Routing Reference */}
-              <div className="glass-card-subtle p-6 sm:p-7">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+              <div className="light-card p-6 sm:p-7">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                   <ShieldCheck className="h-4 w-4 stroke-[1.6]" />
                   <span>Supported Enquiry Categories</span>
                 </div>
-                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#A1A1AA]">
+                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#475569]">
                   {ENQUIRY_TYPE_OPTIONS.map((opt) => (
-                    <li key={opt.value} className="border-b border-white/[0.06] pb-2 last:border-0">
-                      <span className="font-semibold text-[#F8FAFC]">{opt.label}:</span>{" "}
+                    <li key={opt.value} className="border-b border-slate-100 pb-2 last:border-0">
+                      <span className="font-semibold text-[#0B0B0F]">{opt.label}:</span>{" "}
                       {opt.description}
                     </li>
                   ))}

@@ -36,10 +36,10 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-[1.75] text-[#A1A1AA] sm:px-6 sm:text-base lg:px-8">
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+      <section className="light-section py-14 sm:py-16">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-[1.75] text-[#475569] sm:px-6 sm:text-base lg:px-8">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               1. Data We Collect Through Enquiry Forms
             </h2>
             <p className="mt-3">
@@ -50,8 +50,8 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               2. How We Use &amp; Retain Submitted Information
             </h2>
             <p className="mt-3">
@@ -62,26 +62,26 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               3. Local Preferences &amp; Optional Analytics Consent
             </h2>
             <p className="mt-3">
-              We store your cookie/analytics preference locally in your browser (`localStorage`).
-              Optional analytics events (such as measuring enquiry preparation or WhatsApp CTA
-              engagement) run only when measurement is configured and you opt in via our privacy
-              banner.
+              We store your cookie/analytics preference locally in your browser (
+              <code>localStorage</code>). Optional analytics events (such as measuring enquiry
+              preparation or WhatsApp CTA engagement) run only when measurement is configured and
+              you opt in via our privacy banner.
             </p>
           </article>
 
-          <article className="glass-card-subtle p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+          <article className="light-card p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-[#0B0B0F]">
               4. Security Practices &amp; User Rights
             </h2>
             <p className="mt-3">
               Forms enforce client-side schema validation and static transport security headers at
-              the hosting edge. You may request access to, correction of, or deletion of any
-              shared correspondence at any time by contacting{" "}
+              the hosting edge. You may request access to, correction of, or deletion of any shared
+              correspondence at any time by contacting{" "}
               {config.officialEmail || "our team via the Contact page"}.
             </p>
           </article>

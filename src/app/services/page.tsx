@@ -20,7 +20,7 @@ export default function ServicesPage() {
 
   return (
     <div>
-      {/* 1. Services Overview & Vertical Anchor Navigation */}
+      {/* 1. Services Overview & Vertical Anchor Navigation (Dark Hero) */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -45,40 +45,40 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 2, 3, 4: Detailed Vertical Breakdowns */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      {/* 2, 3, 4: Detailed Vertical Breakdowns (Clean Off-White Editorial Section) */}
+      <section className="light-section-tinted py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
           {BUSINESS_VERTICALS.map((v, idx) => {
             const Icon = idx === 0 ? HandHeart : idx === 1 ? Rocket : GraduationCap;
             return (
               <article
                 key={v.id}
                 id={v.id}
-                className="glass-card p-6 sm:p-9 lg:p-10"
+                className="light-card p-6 sm:p-9 lg:p-10"
               >
                 <div className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-5">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/30 bg-[#7C3AED]/15 text-[#C084FC]">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#7C3AED]/20 bg-[#F5F3FF] text-[#6D28D9]">
                         <Icon className="h-5 w-5 stroke-[1.6]" />
                       </span>
-                      <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                         Vertical {v.number}
                       </span>
                     </div>
 
-                    <h2 className="mt-4 font-heading text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+                    <h2 className="mt-4 font-heading text-2xl font-bold text-[#0B0B0F] sm:text-3xl">
                       {v.title}
                     </h2>
-                    <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
+                    <p className="mt-3 text-base leading-relaxed text-[#475569]">
                       {v.introduction}
                     </p>
 
-                    <div className="mt-6 rounded-xl border border-white/10 bg-[#0B0B0F] p-4">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C084FC]">
+                    <div className="mt-6 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                         Problems Addressed
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
                         {v.problemsAddressed}
                       </p>
                     </div>
@@ -95,17 +95,17 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="grid gap-5 lg:col-span-7">
-                    <div className="rounded-xl border border-white/10 bg-[#13131A]/80 p-5">
-                      <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                    <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+                      <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                         Services Offered
                       </h3>
                       <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                         {v.servicesOffered.map((service) => (
                           <li
                             key={service}
-                            className="flex items-start gap-2 text-sm text-[#F8FAFC]"
+                            className="flex items-start gap-2 text-sm text-[#0F172A]"
                           >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#059669]" />
                             <span>{service}</span>
                           </li>
                         ))}
@@ -113,20 +113,20 @@ export default function ServicesPage() {
                     </div>
 
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <div className="rounded-xl border border-white/10 bg-[#13131A]/80 p-5">
-                        <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                      <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+                        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                           Target Audience
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                           {v.targetAudience}
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/10 bg-[#13131A]/80 p-5">
-                        <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                      <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+                        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                           Delivery &amp; Outcomes
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                           {v.deliveryAndOutcomes}
                         </p>
                       </div>
@@ -139,8 +139,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Scannable Comparison Matrix (Horizontally scrollable on small screens per Section 15) */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* Scannable Comparison Matrix (Dark Section for Contrast) */}
+      <section className="border-y border-white/[0.06] bg-[#13131A] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Side-by-Side Comparison"
@@ -223,17 +223,17 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 5. Supporting Engineering Capabilities Note */}
-      <section className="py-14">
+      {/* 5. Supporting Engineering Capabilities Note (Crisp White Section) */}
+      <section className="light-section py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="glass-card-subtle flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="light-card-subtle flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="flex items-start gap-4">
-              <Cpu className="mt-1 h-6 w-6 shrink-0 stroke-[1.6] text-[#C084FC]" />
+              <Cpu className="mt-1 h-6 w-6 shrink-0 stroke-[1.6] text-[#6D28D9]" />
               <div>
-                <h2 className="font-heading text-lg font-bold text-[#F8FAFC]">
+                <h2 className="font-heading text-lg font-bold text-[#0B0B0F]">
                   Supporting Engineering Capabilities Rule
                 </h2>
-                <p className="measure-prose mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="measure-prose mt-1.5 text-sm leading-relaxed text-[#475569]">
                   {SUPPORTING_CAPABILITIES.join(", ")} are supporting engineering capabilities
                   applied internally within these three core verticals—never independent commercial
                   divisions or generic IT outsourcing services.
@@ -242,7 +242,7 @@ export default function ServicesPage() {
             </div>
             <Link
               href="/programmes"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[10px] border border-white/15 bg-[#0B0B0F] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] hover:border-[#A855F7]/50"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[10px] border border-[#7C3AED]/30 bg-white px-5 py-2.5 text-sm font-semibold text-[#6D28D9] hover:border-[#7C3AED]"
             >
               <span>View Programmes</span>
               <ArrowRight className="h-4 w-4" />
@@ -251,7 +251,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

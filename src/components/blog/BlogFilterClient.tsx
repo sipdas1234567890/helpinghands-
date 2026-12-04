@@ -26,7 +26,7 @@ export function BlogFilterClient({ posts }: { posts: BlogPost[] }) {
               className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 active
                   ? "bg-[#7C3AED] text-white"
-                  : "border border-white/10 bg-[#13131A] text-[#A1A1AA] hover:border-white/25 hover:text-[#F8FAFC]"
+                  : "border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:border-[#7C3AED]/40 hover:text-[#0B0B0F]"
               }`}
             >
               {cat}
@@ -39,22 +39,22 @@ export function BlogFilterClient({ posts }: { posts: BlogPost[] }) {
         {visible.map((post) => {
           const isOpen = expandedId === post.id;
           return (
-            <article key={post.id} className="glass-card p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-[#A1A1AA]">
-                <span className="rounded-full border border-[#A855F7]/30 bg-[#7C3AED]/15 px-3 py-1 font-mono text-[#C084FC]">
+            <article key={post.id} className="light-card p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#475569]">
+                <span className="rounded-full border border-[#7C3AED]/25 bg-[#F5F3FF] px-3 py-1 font-mono font-medium text-[#6D28D9]">
                   {post.category}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5 text-[#C084FC]" />
+                  <Clock className="h-3.5 w-3.5 text-[#6D28D9]" />
                   <span>{post.readingTime}</span>
                 </span>
                 <span>• {post.publishedLabel}</span>
               </div>
 
-              <h2 className="mt-4 font-heading text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+              <h2 className="mt-4 font-heading text-2xl font-bold text-[#0B0B0F] sm:text-3xl">
                 {post.title}
               </h2>
-              <p className="measure-prose mt-3 text-base leading-relaxed text-[#A1A1AA]">
+              <p className="measure-prose mt-3 text-base leading-relaxed text-[#475569]">
                 {post.excerpt}
               </p>
 
@@ -62,18 +62,18 @@ export function BlogFilterClient({ posts }: { posts: BlogPost[] }) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#0B0B0F] px-2.5 py-1 font-mono text-[11px] text-[#A1A1AA]"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] text-[#475569]"
                   >
-                    <Tag className="h-3 w-3 text-[#C084FC]" />
+                    <Tag className="h-3 w-3 text-[#6D28D9]" />
                     <span>{tag}</span>
                   </span>
                 ))}
               </div>
 
               {isOpen && (
-                <div className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm leading-[1.75] text-[#F8FAFC] sm:text-base">
+                <div className="mt-6 space-y-4 border-t border-slate-100 pt-5 text-sm leading-[1.75] sm:text-base">
                   {post.contentParagraphs.map((para, i) => (
-                    <p key={i} className="measure-prose text-[#A1A1AA]">
+                    <p key={i} className="measure-prose text-[#334155]">
                       {para}
                     </p>
                   ))}
@@ -84,7 +84,7 @@ export function BlogFilterClient({ posts }: { posts: BlogPost[] }) {
                 <button
                   type="button"
                   onClick={() => setExpandedId(isOpen ? null : post.id)}
-                  className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#C084FC] hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#6D28D9] hover:text-[#0B0B0F]"
                 >
                   <BookOpen className="h-4 w-4 stroke-[1.6]" />
                   <span>{isOpen ? "Collapse Article" : "Read Full Insight"}</span>

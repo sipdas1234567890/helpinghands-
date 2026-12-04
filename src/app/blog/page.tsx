@@ -29,13 +29,15 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <BlogFilterClient posts={store.blogPosts} />
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

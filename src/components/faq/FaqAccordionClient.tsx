@@ -35,7 +35,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
               className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 active
                   ? "bg-[#7C3AED] text-white"
-                  : "border border-white/10 bg-[#13131A] text-[#A1A1AA] hover:border-white/25 hover:text-[#F8FAFC]"
+                  : "border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:border-[#7C3AED]/40 hover:text-[#0B0B0F]"
               }`}
             >
               {category}
@@ -48,7 +48,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
         {visibleItems.map((item) => {
           const isOpen = openId === item.id;
           return (
-            <div key={item.id} className="glass-card-subtle overflow-hidden">
+            <div key={item.id} className="light-card overflow-hidden">
               <h3>
                 <button
                   type="button"
@@ -56,18 +56,18 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
                   aria-controls={`faq-panel-${item.id}`}
                   id={`faq-trigger-${item.id}`}
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.02]"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50"
                 >
                   <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#C084FC]">
+                    <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                       {item.category}
                     </span>
-                    <span className="mt-1 block font-heading text-base font-semibold text-[#F8FAFC] sm:text-lg">
+                    <span className="mt-1 block font-heading text-base font-bold text-[#0B0B0F] sm:text-lg">
                       {item.question}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 stroke-[1.75] text-[#C084FC] transition-transform duration-200 ${
+                    className={`h-5 w-5 shrink-0 stroke-[1.75] text-[#6D28D9] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -78,7 +78,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
                   id={`faq-panel-${item.id}`}
                   role="region"
                   aria-labelledby={`faq-trigger-${item.id}`}
-                  className="border-t border-white/[0.06] px-5 py-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base"
+                  className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-[#475569] sm:text-base"
                 >
                   <p className="measure-prose">{item.answer}</p>
                 </div>

@@ -20,6 +20,7 @@ export default function AchievementsPage() {
 
   return (
     <div>
+      {/* Dark Hero */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -39,16 +40,17 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      {/* Crisp White Timeline Band */}
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AchievementsTimelineClient milestones={store.achievements} />
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#13131A]/60 p-6">
+          <div className="light-card-subtle mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
             <div>
-              <h2 className="font-heading text-lg font-bold text-[#F8FAFC]">
+              <h2 className="font-heading text-lg font-bold text-[#0B0B0F]">
                 Evaluating Helping Hands for a Clinical Pilot or Campus Programme?
               </h2>
-              <p className="mt-1 text-sm text-[#A1A1AA]">
+              <p className="mt-1 text-sm text-[#475569]">
                 Request supporting institutional documentation or discuss collaboration tracks.
               </p>
             </div>
@@ -63,7 +65,9 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

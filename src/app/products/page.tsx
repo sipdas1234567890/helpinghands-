@@ -20,6 +20,7 @@ export default function ProductsPage() {
 
   return (
     <div>
+      {/* Dark Hero */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -31,37 +32,38 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      {/* White Portfolio Showcase */}
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
           {store.products.map((product) => (
-            <article key={product.id} className="glass-card p-6 sm:p-10">
+            <article key={product.id} className="light-card p-6 sm:p-10">
               <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full border border-[#A855F7]/35 bg-[#7C3AED]/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#C084FC]">
+                    <span className="rounded-full border border-[#7C3AED]/30 bg-[#F5F3FF] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6D28D9]">
                       {product.isFlagship ? "Flagship Product" : "Assistive Product"}
                     </span>
-                    <span className="rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 font-mono text-[11px] text-[#10B981]">
+                    <span className="rounded-full border border-[#10B981]/35 bg-[#ECFDF5] px-3 py-1 font-mono text-[11px] font-medium text-[#047857]">
                       Initiated {product.initiatedYear}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 font-heading text-3xl font-bold text-[#F8FAFC] sm:text-4xl">
+                  <h2 className="mt-4 font-heading text-3xl font-bold text-[#0B0B0F] sm:text-4xl">
                     {product.name} – {product.tagline}
                   </h2>
 
-                  <p className="mt-2 font-mono text-xs text-[#C084FC]">
+                  <p className="mt-2 font-mono text-xs font-medium text-[#6D28D9]">
                     Stage: {product.developmentStage}
                   </p>
 
-                  <p className="measure-prose mt-4 text-base leading-[1.65] text-[#A1A1AA]">
+                  <p className="measure-prose mt-4 text-base leading-[1.65] text-[#475569]">
                     {product.shortSummary}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 text-sm text-[#F8FAFC]">
+                  <ul className="mt-6 space-y-2.5 text-sm text-[#0F172A]">
                     {product.validationMilestones.map((ms) => (
                       <li key={ms} className="flex items-start gap-2.5">
-                        <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
+                        <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#059669]" />
                         <span>{ms}</span>
                       </li>
                     ))}
@@ -77,13 +79,14 @@ export default function ProductsPage() {
                     </Link>
                     <Link
                       href={`/contact?type=${product.ctaType}`}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-[10px] border border-white/15 bg-[#13131A] px-6 py-3 text-sm font-medium text-[#F8FAFC] hover:border-[#A855F7]/50"
+                      className="inline-flex min-h-[46px] items-center gap-2 rounded-[10px] border border-slate-300 bg-[#F8FAFC] px-6 py-3 text-sm font-medium text-[#0B0B0F] hover:border-[#7C3AED]/50"
                     >
                       <span>{product.ctaLabel}</span>
                     </Link>
                   </div>
                 </div>
 
+                {/* High-contrast dark schematic panel inside light layout */}
                 <div className="lg:col-span-6">
                   <GloveComArchitectureVisual />
                 </div>
@@ -92,32 +95,34 @@ export default function ProductsPage() {
           ))}
 
           {/* Future Assistive Product Roadmap Slot */}
-          <div className="glass-card-subtle flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="light-card-subtle flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
             <div className="flex items-start gap-4">
-              <Layers className="mt-1 h-6 w-6 shrink-0 stroke-[1.6] text-[#C084FC]" />
+              <Layers className="mt-1 h-6 w-6 shrink-0 stroke-[1.6] text-[#6D28D9]" />
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                   Future Product Roadmap
                 </p>
-                <h3 className="mt-1 font-heading text-xl font-bold text-[#F8FAFC]">
+                <h3 className="mt-1 font-heading text-xl font-bold text-[#0B0B0F]">
                   Additional Assistive &amp; Accessibility Solutions
                 </h3>
-                <p className="measure-prose mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="measure-prose mt-2 text-sm leading-relaxed text-[#475569]">
                   Our product portfolio is structured to scale alongside clinical and partner
                   validation. New assistive devices and smart wearables will be published here only
                   after internal engineering validation—separate from current offerings.
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B0B0F] px-4 py-2.5 text-xs text-[#A1A1AA]">
-              <ShieldCheck className="h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
+            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-[#334155]">
+              <ShieldCheck className="h-4 w-4 shrink-0 stroke-[1.6] text-[#059669]" />
               <span>Zero unverified claims policy</span>
             </div>
           </div>
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

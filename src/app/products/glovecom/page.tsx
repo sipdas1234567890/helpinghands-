@@ -44,7 +44,7 @@ export default function GloveComProductPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* 1. Product Overview */}
+      {/* 1. Product Overview (Dark Hero) */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#A1A1AA]">
@@ -95,30 +95,30 @@ export default function GloveComProductPage() {
         </div>
       </section>
 
-      {/* 2. Problem Statement & 3. Product Solution */}
-      <section className="py-16 sm:py-20">
+      {/* 2. Problem Statement & 3. Product Solution (Crisp White Section) */}
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="glass-card-subtle p-7 sm:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C084FC]">
+            <div className="light-card-subtle p-7 sm:p-8">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
                 Problem Statement
               </p>
-              <h2 className="mt-3 font-heading text-2xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[#0B0B0F]">
                 Everyday Communication Friction in Real Settings
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 text-base leading-relaxed text-[#475569]">
                 {glovecom.problemStatement}
               </p>
             </div>
 
-            <div className="glass-card p-7 sm:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C084FC]">
+            <div className="light-card p-7 sm:p-8">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
                 Product Solution
               </p>
-              <h2 className="mt-3 font-heading text-2xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[#0B0B0F]">
                 Customisable, Context-Aware Gesture Translation
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#F8FAFC]">
+              <p className="mt-4 text-base leading-relaxed text-[#0F172A]">
                 {glovecom.solution}
               </p>
             </div>
@@ -126,10 +126,11 @@ export default function GloveComProductPage() {
         </div>
       </section>
 
-      {/* 4. How It Works */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* 4. How It Works (Off-White Section) */}
+      <section className="light-section-tinted border-y border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            tone="light"
             eyebrow="Workflow"
             title="How GloveCom Works"
             description="A wearer performs gestures using the wearable glove while onboard sensing captures gesture signals, translates recognised inputs into accessible communication output, and supports iterative calibration and pilot feedback."
@@ -137,18 +138,18 @@ export default function GloveComProductPage() {
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {glovecom.howItWorks.map((item) => (
-              <div key={item.step} className="glass-card-subtle p-6">
-                <span className="font-mono text-xs font-bold text-[#C084FC]">STEP {item.step}</span>
-                <h3 className="mt-3 font-heading text-lg font-bold text-[#F8FAFC]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{item.description}</p>
+              <div key={item.step} className="light-card p-6">
+                <span className="font-mono text-xs font-bold text-[#6D28D9]">STEP {item.step}</span>
+                <h3 className="mt-3 font-heading text-lg font-bold text-[#0B0B0F]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Key Features & 6. Technology Overview */}
-      <section className="py-16 sm:py-20">
+      {/* 5. Key Features & 6. Technology Overview (Dark Technical Section) */}
+      <section className="bg-[#0B0B0F] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -207,40 +208,40 @@ export default function GloveComProductPage() {
         </div>
       </section>
 
-      {/* 7. Applications & 8. Development & Validation Status */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* 7. Applications & 8. Development & Validation Status (Crisp White Section) */}
+      <section className="light-section border-t border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="glass-card-subtle p-7">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card-subtle p-7">
+              <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 <Building2 className="h-4 w-4 stroke-[1.6]" />
                 <span>Applications</span>
               </div>
-              <h2 className="mt-3 font-heading text-2xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[#0B0B0F]">
                 Where GloveCom Supports Inclusive Interaction
               </h2>
-              <ul className="mt-5 space-y-3 text-sm text-[#A1A1AA] sm:text-base">
+              <ul className="mt-5 space-y-3 text-sm sm:text-base">
                 {glovecom.applications.map((app) => (
                   <li key={app} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 stroke-[1.6] text-[#C084FC]" />
-                    <span className="text-[#F8FAFC]">{app}</span>
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 stroke-[1.6] text-[#6D28D9]" />
+                    <span className="text-[#0F172A]">{app}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="glass-card p-7">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#10B981]">
+            <div className="light-card p-7">
+              <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#047857]">
                 <Stethoscope className="h-4 w-4 stroke-[1.6]" />
                 <span>Development &amp; Validation Status</span>
               </div>
-              <h2 className="mt-3 font-heading text-2xl font-bold text-[#F8FAFC]">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[#0B0B0F]">
                 {glovecom.developmentStage}
               </h2>
-              <ul className="mt-5 space-y-3 text-sm text-[#F8FAFC] sm:text-base">
+              <ul className="mt-5 space-y-3 text-sm text-[#0F172A] sm:text-base">
                 {glovecom.validationMilestones.map((ms) => (
                   <li key={ms} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 stroke-[1.6] text-[#10B981]" />
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 stroke-[1.6] text-[#059669]" />
                     <span>{ms}</span>
                   </li>
                 ))}
@@ -259,7 +260,9 @@ export default function GloveComProductPage() {
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

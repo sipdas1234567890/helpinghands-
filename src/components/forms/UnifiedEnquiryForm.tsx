@@ -105,7 +105,6 @@ export function UnifiedEnquiryForm({
       return;
     }
 
-    // Honeypot check: avoid exposing spam trap
     if (websiteHoneypot.trim().length > 0) {
       setSubmittedState({
         mode: "static_summary",
@@ -217,38 +216,38 @@ export function UnifiedEnquiryForm({
   };
 
   return (
-    <div className="glass-card p-6 sm:p-8">
-      <div className="border-b border-white/10 pb-5">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C084FC]">
+    <div className="light-card p-6 sm:p-8">
+      <div className="border-b border-slate-200 pb-5">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
           Structured Enquiry Router
         </p>
-        <h2 className="mt-2 font-heading text-2xl font-bold text-[#F8FAFC]">
+        <h2 className="mt-2 font-heading text-2xl font-bold text-[#0B0B0F]">
           Prepare or Send an Institutional Enquiry
         </h2>
-        <p className="mt-2 text-sm text-[#A1A1AA]">{selectedOption?.description}</p>
+        <p className="mt-2 text-sm text-[#475569]">{selectedOption?.description}</p>
       </div>
 
       {submittedState && (
         <div
           role="status"
           aria-live="polite"
-          className="mt-6 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-4 text-sm text-[#F8FAFC]"
+          className="mt-6 rounded-xl border border-[#10B981]/35 bg-[#ECFDF5] p-4 text-sm text-[#0B0B0F]"
         >
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.75] text-[#10B981]" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.75] text-[#059669]" />
             <div className="flex-1">
-              <p className="font-semibold text-[#10B981]">
+              <p className="font-semibold text-[#047857]">
                 {submittedState.mode === "endpoint"
                   ? "Enquiry Sent Successfully"
                   : "Enquiry Validated & Ready to Dispatch"}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#F8FAFC]">
+              <p className="mt-1 text-xs leading-relaxed text-[#334155]">
                 {submittedState.mode === "endpoint"
                   ? "Thank you for contacting Helping Hands. Your enquiry has been submitted."
                   : "Your structured enquiry is validated and formatted below. Copy it or send directly via email or WhatsApp once official channels are active."}
               </p>
 
-              <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg border border-white/10 bg-[#0B0B0F] p-3 font-mono text-[11px] text-[#A1A1AA]">
+              <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-mono text-[11px] text-[#334155]">
                 {submittedState.formattedSummary}
               </pre>
 
@@ -256,16 +255,16 @@ export function UnifiedEnquiryForm({
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-[#13131A] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#A855F7]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-[#0B0B0F] hover:border-[#7C3AED]"
                 >
                   {copiedSummary ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                      <Check className="h-3.5 w-3.5 text-[#059669]" />
                       <span>Copied Enquiry</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
+                      <Copy className="h-3.5 w-3.5 text-[#6D28D9]" />
                       <span>Copy Formatted Enquiry</span>
                     </>
                   )}
@@ -289,7 +288,7 @@ export function UnifiedEnquiryForm({
                     onClick={() =>
                       trackAnalyticsEvent("whatsapp_clicked", { enquiry_type: enquiryType })
                     }
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#0B0B0F] hover:opacity-90"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#059669] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>Send via WhatsApp</span>
@@ -304,15 +303,14 @@ export function UnifiedEnquiryForm({
       {formError && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-3 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#F8FAFC]"
+          className="mt-6 flex items-start gap-3 rounded-xl border border-[#EF4444]/40 bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.75] text-[#EF4444]" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.75] text-[#DC2626]" />
           <span>{formError}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-        {/* Hidden Honeypot Anti-Spam Field */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="websiteHoneypot">Leave this field blank</label>
           <input
@@ -328,8 +326,8 @@ export function UnifiedEnquiryForm({
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="enquiry-name" className="block text-sm font-medium text-[#F8FAFC]">
-              Full Name <span className="text-[#EF4444]">*</span>
+            <label htmlFor="enquiry-name" className="block text-sm font-medium text-[#0B0B0F]">
+              Full Name <span className="text-[#DC2626]">*</span>
             </label>
             <input
               id="enquiry-name"
@@ -342,18 +340,18 @@ export function UnifiedEnquiryForm({
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? "enquiry-name-error" : undefined}
               placeholder="Your full name"
-              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]/60 focus:border-[#A855F7] focus:outline-none"
+              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0F] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
             />
             {fieldErrors.name && (
-              <p id="enquiry-name-error" className="mt-1.5 text-xs text-[#EF4444]">
+              <p id="enquiry-name-error" className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="enquiry-email" className="block text-sm font-medium text-[#F8FAFC]">
-              Email Address <span className="text-[#EF4444]">*</span>
+            <label htmlFor="enquiry-email" className="block text-sm font-medium text-[#0B0B0F]">
+              Email Address <span className="text-[#DC2626]">*</span>
             </label>
             <input
               id="enquiry-email"
@@ -366,10 +364,10 @@ export function UnifiedEnquiryForm({
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "enquiry-email-error" : undefined}
               placeholder="name@institution.edu"
-              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]/60 focus:border-[#A855F7] focus:outline-none"
+              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0F] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
             />
             {fieldErrors.email && (
-              <p id="enquiry-email-error" className="mt-1.5 text-xs text-[#EF4444]">
+              <p id="enquiry-email-error" className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.email}
               </p>
             )}
@@ -378,8 +376,8 @@ export function UnifiedEnquiryForm({
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="enquiry-phone" className="block text-sm font-medium text-[#F8FAFC]">
-              Phone / WhatsApp Number <span className="text-[#EF4444]">*</span>
+            <label htmlFor="enquiry-phone" className="block text-sm font-medium text-[#0B0B0F]">
+              Phone / WhatsApp Number <span className="text-[#DC2626]">*</span>
             </label>
             <input
               id="enquiry-phone"
@@ -392,17 +390,17 @@ export function UnifiedEnquiryForm({
               aria-invalid={Boolean(fieldErrors.phone)}
               aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : undefined}
               placeholder="+91 98XXXXXXXX"
-              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]/60 focus:border-[#A855F7] focus:outline-none"
+              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0F] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
             />
             {fieldErrors.phone && (
-              <p id="enquiry-phone-error" className="mt-1.5 text-xs text-[#EF4444]">
+              <p id="enquiry-phone-error" className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.phone}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="enquiry-org" className="block text-sm font-medium text-[#F8FAFC]">
+            <label htmlFor="enquiry-org" className="block text-sm font-medium text-[#0B0B0F]">
               Organisation / Institution / Startup
             </label>
             <input
@@ -414,14 +412,14 @@ export function UnifiedEnquiryForm({
               onChange={(e) => setOrganisation(e.target.value)}
               aria-invalid={Boolean(fieldErrors.organisation)}
               placeholder="Hospital, school, college, or startup name"
-              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]/60 focus:border-[#A855F7] focus:outline-none"
+              className="mt-2 min-h-[46px] w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0F] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="enquiry-type" className="block text-sm font-medium text-[#F8FAFC]">
-            Enquiry Category <span className="text-[#EF4444]">*</span>
+          <label htmlFor="enquiry-type" className="block text-sm font-medium text-[#0B0B0F]">
+            Enquiry Category <span className="text-[#DC2626]">*</span>
           </label>
           <select
             id="enquiry-type"
@@ -434,7 +432,7 @@ export function UnifiedEnquiryForm({
                 value: e.target.value as EnquiryType,
               })
             }
-            className="mt-2 min-h-[46px] w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
+            className="mt-2 min-h-[46px] w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0F] focus:border-[#7C3AED] focus:outline-none"
           >
             {ENQUIRY_TYPE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -445,8 +443,8 @@ export function UnifiedEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="enquiry-message" className="block text-sm font-medium text-[#F8FAFC]">
-            Enquiry Details <span className="text-[#EF4444]">*</span>
+          <label htmlFor="enquiry-message" className="block text-sm font-medium text-[#0B0B0F]">
+            Enquiry Details <span className="text-[#DC2626]">*</span>
           </label>
           <textarea
             id="enquiry-message"
@@ -458,10 +456,10 @@ export function UnifiedEnquiryForm({
             aria-invalid={Boolean(fieldErrors.message)}
             aria-describedby={fieldErrors.message ? "enquiry-message-error" : undefined}
             placeholder="Share your goals, institution context, cohort size, or GloveCom pilot requirements..."
-            className="mt-2 w-full rounded-[10px] border border-white/15 bg-[#13131A] px-3.5 py-3 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]/60 focus:border-[#A855F7] focus:outline-none"
+            className="mt-2 w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-3 text-sm text-[#0B0B0F] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
           />
           {fieldErrors.message && (
-            <p id="enquiry-message-error" className="mt-1.5 text-xs text-[#EF4444]">
+            <p id="enquiry-message-error" className="mt-1.5 text-xs text-[#DC2626]">
               {fieldErrors.message}
             </p>
           )}
@@ -485,20 +483,20 @@ export function UnifiedEnquiryForm({
               onClick={() =>
                 trackAnalyticsEvent("whatsapp_clicked", { enquiry_type: enquiryType })
               }
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border border-[#10B981]/40 bg-[#13131A] px-5 py-3 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#10B981]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border border-[#10B981]/50 bg-[#ECFDF5] px-5 py-3 text-sm font-medium text-[#047857] transition-colors hover:border-[#059669]"
             >
-              <MessageCircle className="h-4 w-4 stroke-[1.75] text-[#10B981]" />
+              <MessageCircle className="h-4 w-4 stroke-[1.75]" />
               <span>Message via WhatsApp</span>
             </a>
           ) : (
             <button
               type="button"
               onClick={handleCopyContext}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border border-white/15 bg-[#13131A] px-4 py-3 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/30 hover:text-[#F8FAFC]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-xs font-medium text-[#475569] transition-colors hover:border-[#7C3AED]/40 hover:text-[#0B0B0F]"
             >
               {copiedContext ? (
                 <>
-                  <Check className="h-4 w-4 stroke-[1.75] text-[#10B981]" />
+                  <Check className="h-4 w-4 stroke-[1.75] text-[#059669]" />
                   <span>Context Prompt Copied</span>
                 </>
               ) : (

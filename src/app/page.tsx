@@ -39,7 +39,7 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section (Dark Matte Black Showcase) */}
       <section className="relative overflow-hidden border-b border-white/[0.07] bg-architectural-grid">
         <div
           aria-hidden="true"
@@ -115,24 +115,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Introduction to Helping Hands */}
-      <section className="border-b border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+      {/* 2. Introduction to Helping Hands (Crisp White Editorial Section) */}
+      <section className="light-section border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <SectionHeader
+                tone="light"
                 eyebrow="Helping Hands • A Voice for Voiceless"
                 title="An Assistive Technology, Innovation & EdTech Startup"
               />
             </div>
             <div className="lg:col-span-7">
-              <p className="measure-prose text-base leading-[1.7] text-[#F8FAFC] sm:text-lg">
+              <p className="measure-prose text-base leading-[1.7] text-[#0F172A] sm:text-lg">
                 Communication should never be a barrier to dignity, education, or opportunity. At
                 Helping Hands, we combine assistive hardware and accessibility engineering, structured
                 innovation and startup mentorship, and practical electronics and EdTech training to
                 create meaningful impact across healthcare, education, and entrepreneurship.
               </p>
-              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#A1A1AA]">
+              <p className="measure-prose mt-4 text-base leading-[1.7] text-[#475569]">
                 Using embedded systems, electronics, IoT, software, and AI/ML strictly within our
                 three core verticals, we turn practical problem-solving into real-world solutions.
               </p>
@@ -140,7 +141,7 @@ export default function HomePage() {
                 {SUPPORTING_CAPABILITIES.map((cap) => (
                   <span
                     key={cap}
-                    className="rounded-lg border border-white/10 bg-[#0B0B0F] px-3 py-1.5 font-mono text-xs text-[#A1A1AA]"
+                    className="rounded-lg border border-[#7C3AED]/20 bg-[#F5F3FF] px-3 py-1.5 font-mono text-xs font-medium text-[#5B21B6]"
                   >
                     {cap}
                   </span>
@@ -151,10 +152,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Three Core Business Verticals */}
-      <section className="py-16 sm:py-24">
+      {/* 3. Three Core Business Verticals (Soft Off-White Section) */}
+      <section className="light-section-tinted py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
+            tone="light"
             eyebrow="Three Core Business Verticals"
             title="Focused Execution Across Healthcare, Entrepreneurship & Hands-On Tech"
             description="Every engineering discipline we apply operates inside these three clear business verticals—never as generic standalone IT services."
@@ -167,30 +169,30 @@ export default function HomePage() {
               return (
                 <article
                   key={vertical.id}
-                  className="glass-card flex flex-col justify-between p-6 transition-colors duration-200 hover:border-[#A855F7]/45 sm:p-7"
+                  className="light-card flex flex-col justify-between p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7C3AED]/40 sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#A855F7]/30 bg-[#7C3AED]/15 text-[#C084FC]">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#7C3AED]/20 bg-[#F5F3FF] text-[#6D28D9]">
                         <Icon className="h-5 w-5 stroke-[1.6]" />
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#C084FC]">
+                      <span className="font-mono text-xs font-semibold text-[#6D28D9]">
                         VERTICAL {vertical.number}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-heading text-xl font-bold text-[#F8FAFC] sm:text-2xl">
+                    <h3 className="mt-5 font-heading text-xl font-bold text-[#0B0B0F] sm:text-2xl">
                       {vertical.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
                       {vertical.summary}
                     </p>
 
-                    <div className="mt-5 border-t border-white/10 pt-4">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C084FC]">
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                         Target Audience
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                         {vertical.targetAudience}
                       </p>
                     </div>
@@ -199,7 +201,7 @@ export default function HomePage() {
                   <div className="mt-6 flex flex-wrap gap-3 pt-2">
                     <Link
                       href={`/services#${vertical.id}`}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#C084FC] transition-colors hover:text-[#F8FAFC]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#6D28D9] transition-colors hover:text-[#0B0B0F]"
                     >
                       <span>Explore Vertical</span>
                       <ArrowRight className="h-4 w-4 stroke-[1.75]" />
@@ -212,8 +214,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured Product – GloveCom */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/50 py-16 sm:py-24">
+      {/* 4. Featured Product – GloveCom (Dark Matte Spotlight) */}
+      <section className="border-y border-white/[0.06] bg-[#0B0B0F] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-card overflow-hidden p-7 sm:p-10 lg:p-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -234,7 +236,7 @@ export default function HomePage() {
                   <div className="rounded-xl border border-white/10 bg-[#0B0B0F]/70 p-4">
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
                       <Stethoscope className="h-4 w-4 stroke-[1.6] text-[#10B981]" />
-                      <span>Clinical & Pilot Focus</span>
+                      <span>Clinical &amp; Pilot Focus</span>
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
                       Doctor validation and pilot evaluation with Jalappa Foundation (2026).
@@ -276,18 +278,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Our Programmes */}
-      <section className="py-16 sm:py-24">
+      {/* 5. Our Programmes (Crisp White Section) */}
+      <section className="light-section py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
+              tone="light"
               eyebrow="Our Programmes"
               title="From Intensive Hackathons to Hands-On Hardware Labs"
               description="From intensive hackathon preparation and startup pitch training to practical embedded systems, IoT, robotics, and hardware kit workshops, our programmes help students and institutions move from theory to working prototypes."
             />
             <Link
               href="/programmes"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[10px] border border-[#A855F7]/35 bg-[#13131A] px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#A855F7]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[10px] border border-[#7C3AED]/30 bg-[#F5F3FF] px-5 py-2.5 text-sm font-semibold text-[#6D28D9] transition-colors hover:bg-[#EDE9FE]"
             >
               <span>Explore Programmes</span>
               <ArrowRight className="h-4 w-4 stroke-[1.75]" />
@@ -295,15 +298,15 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="glass-card-subtle p-6 sm:p-7">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card-subtle p-6 sm:p-7">
+              <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 <Rocket className="h-4 w-4 stroke-[1.6]" />
-                <span>Vertical 2 • Hackathon & Startup Tracks</span>
+                <span>Vertical 2 • Hackathon &amp; Startup Tracks</span>
               </div>
-              <h3 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">
-                Hackathon Prep, MVP Guidance, BMC & Pitch Readiness
+              <h3 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F]">
+                Hackathon Prep, MVP Guidance, BMC &amp; Pitch Readiness
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                 Designed for school and college students, aspiring founders, and campus E-Cells to
                 sharpen problem-solution fit, build structured Business Model Canvases, and deliver
                 disciplined jury pitches.
@@ -318,7 +321,7 @@ export default function HomePage() {
                 ].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-white/10 bg-[#0B0B0F] px-2.5 py-1 text-xs text-[#F8FAFC]"
+                    className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0B0B0F]"
                   >
                     {tag}
                   </span>
@@ -326,15 +329,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="glass-card-subtle p-6 sm:p-7">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#C084FC]">
+            <div className="light-card-subtle p-6 sm:p-7">
+              <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#6D28D9]">
                 <Cpu className="h-4 w-4 stroke-[1.6]" />
-                <span>Vertical 3 • EdTech & Practical Training</span>
+                <span>Vertical 3 • EdTech &amp; Practical Training</span>
               </div>
-              <h3 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">
-                Embedded Systems, IoT, Robotics & Physical Hardware Kits
+              <h3 className="mt-3 font-heading text-xl font-bold text-[#0B0B0F]">
+                Embedded Systems, IoT, Robotics &amp; Physical Hardware Kits
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                 Trainer-led, game-based and project-based learning modules tailored separately for
                 schools and colleges—replacing passive theory with physical electronics and working
                 hardware confidence.
@@ -349,7 +352,7 @@ export default function HomePage() {
                 ].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-white/10 bg-[#0B0B0F] px-2.5 py-1 text-xs text-[#F8FAFC]"
+                    className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0B0B0F]"
                   >
                     {tag}
                   </span>
@@ -360,8 +363,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Achievements & Recognitions + Impact & Milestones */}
-      <section className="border-y border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-24">
+      {/* 6. Achievements & Recognitions + Impact & Milestones (Deep Charcoal Section) */}
+      <section className="border-y border-white/[0.06] bg-[#13131A] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -437,12 +440,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Institutional Collaborations */}
-      <section className="py-16 sm:py-24">
+      {/* 7. Institutional Collaborations (Crisp White Section) */}
+      <section className="light-section py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <SectionHeader
+                tone="light"
                 eyebrow="Institutional Collaborations"
                 title="Built Together With Hospitals, Schools, Colleges & Incubators"
                 description="Meaningful assistive innovation and practical education require strong institutional partners. We work with hospitals and rehabilitation centres for validation and pilots, schools and colleges for training and innovation programmes, and ecosystem partners to support emerging founders."
@@ -477,12 +481,12 @@ export default function HomePage() {
                   desc: "Joint founder mentorship, prototype clinics & corporate/CSR tracks.",
                 },
               ].map((card) => (
-                <div key={card.title} className="glass-card-subtle p-5">
-                  <Building2 className="h-5 w-5 stroke-[1.6] text-[#C084FC]" />
-                  <h3 className="mt-3 font-heading text-base font-semibold text-[#F8FAFC]">
+                <div key={card.title} className="light-card-subtle p-5">
+                  <Building2 className="h-5 w-5 stroke-[1.6] text-[#6D28D9]" />
+                  <h3 className="mt-3 font-heading text-base font-bold text-[#0B0B0F]">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">{card.desc}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{card.desc}</p>
                 </div>
               ))}
             </div>
@@ -490,23 +494,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Conditional Testimonials (Omitted unless verified quotes & written permissions exist) */}
+      {/* 8. Conditional Testimonials (Light Off-White Band when verified permissions exist) */}
       {showTestimonials && (
-        <section className="border-t border-white/[0.06] bg-[#13131A]/40 py-16 sm:py-20">
+        <section className="light-section-tinted border-t border-slate-200 py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
+              tone="light"
               eyebrow="Verified Partner Voices"
               title="Perspectives From Approved Collaborators"
             />
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {verifiedTestimonials.map((item) => (
-                <blockquote key={item.id} className="glass-card p-6">
-                  <Quote className="h-5 w-5 stroke-[1.6] text-[#C084FC]" />
-                  <p className="mt-4 text-sm leading-relaxed text-[#F8FAFC]">
+                <blockquote key={item.id} className="light-card p-6">
+                  <Quote className="h-5 w-5 stroke-[1.6] text-[#6D28D9]" />
+                  <p className="mt-4 text-sm leading-relaxed text-[#0F172A]">
                     &ldquo;{item.quote}&rdquo;
                   </p>
-                  <footer className="mt-4 border-t border-white/10 pt-3 text-xs text-[#A1A1AA]">
-                    <span className="font-semibold text-[#F8FAFC]">{item.authorName}</span> —{" "}
+                  <footer className="mt-4 border-t border-slate-100 pt-3 text-xs text-[#475569]">
+                    <span className="font-semibold text-[#0B0B0F]">{item.authorName}</span> —{" "}
                     {item.authorRole}, {item.institution}
                   </footer>
                 </blockquote>
@@ -516,8 +521,10 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 9. Final CTA */}
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      {/* 9. Final CTA (Dark Band leading into Footer) */}
+      <div className="border-t border-white/[0.06] bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }

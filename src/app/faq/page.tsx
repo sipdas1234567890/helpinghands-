@@ -20,6 +20,7 @@ export default function FaqPage() {
 
   return (
     <div>
+      {/* Dark Hero */}
       <section className="border-b border-white/[0.06] bg-architectural-grid py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -31,16 +32,17 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      {/* Crisp White FAQ Band */}
+      <section className="light-section py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FaqAccordionClient items={store.faqs} />
 
-          <div className="mt-10 rounded-2xl border border-white/10 bg-[#13131A]/70 p-6 sm:flex sm:items-center sm:justify-between">
+          <div className="light-card-subtle mt-10 p-6 sm:flex sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-heading text-lg font-bold text-[#F8FAFC]">
+              <h2 className="font-heading text-lg font-bold text-[#0B0B0F]">
                 Have an institution-specific question?
               </h2>
-              <p className="mt-1 text-sm text-[#A1A1AA]">
+              <p className="mt-1 text-sm text-[#475569]">
                 Reach out directly through our categorised enquiry router.
               </p>
             </div>
@@ -55,7 +57,9 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      <div className="bg-[#0B0B0F]">
+        <FinalCtaSection heading={config.finalCtaHeading} body={config.finalCtaBody} />
+      </div>
     </div>
   );
 }
